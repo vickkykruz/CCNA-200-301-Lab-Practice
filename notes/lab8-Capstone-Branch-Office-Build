@@ -1,0 +1,80 @@
+<p><b>Capstone: Branch Office Build</b></p>
+
+<p>You are setting up a new branch office from nothing. Build it, secure it, manage it remotely, and prove it works. You are given requirements, not commands. Target time: 90 minutes.</p>
+
+<p><b>Topology</b></p>
+<p>
+R1 Gi0/0 --- SW1 --- PC-S1 and PC-S2<br>
+R1 Gi0/1 --- SW2 --- PC-E1 and PC-E2<br>
+R1 Gi0/2 --- SW3 --- Server1 and Server2
+</p>
+
+<p><b>Addressing plan</b></p>
+<table border="1" cellpadding="6">
+<tr><th>Network</th><th>Device</th><th>IP address</th><th>Mask</th><th>Gateway</th></tr>
+<tr><td>Sales</td><td>R1 Gi0/0</td><td>192.168.30.1</td><td>255.255.255.0</td><td>n/a</td></tr>
+<tr><td>Sales</td><td>SW1 (VLAN 1)</td><td>192.168.30.2</td><td>255.255.255.0</td><td>192.168.30.1</td></tr>
+<tr><td>Sales</td><td>PC-S1</td><td>192.168.30.10</td><td>255.255.255.0</td><td>192.168.30.1</td></tr>
+<tr><td>Sales</td><td>PC-S2</td><td>192.168.30.11</td><td>255.255.255.0</td><td>192.168.30.1</td></tr>
+<tr><td>Engineering</td><td>R1 Gi0/1</td><td>172.20.0.1</td><td>255.255.0.0</td><td>n/a</td></tr>
+<tr><td>Engineering</td><td>SW2 (VLAN 1)</td><td>172.20.0.2</td><td>255.255.0.0</td><td>172.20.0.1</td></tr>
+<tr><td>Engineering</td><td>PC-E1</td><td>172.20.0.10</td><td>255.255.0.0</td><td>172.20.0.1</td></tr>
+<tr><td>Engineering</td><td>PC-E2</td><td>172.20.0.11</td><td>255.255.0.0</td><td>172.20.0.1</td></tr>
+<tr><td>Servers</td><td>R1 Gi0/2</td><td>10.0.0.1</td><td>255.0.0.0</td><td>n/a</td></tr>
+<tr><td>Servers</td><td>SW3 (VLAN 1)</td><td>10.0.0.2</td><td>255.0.0.0</td><td>10.0.0.1</td></tr>
+<tr><td>Servers</td><td>Server1</td><td>10.0.0.10</td><td>255.0.0.0</td><td>10.0.0.1</td></tr>
+<tr><td>Servers</td><td>Server2</td><td>10.0.0.11</td><td>255.0.0.0</td><td>10.0.0.1</td></tr>
+</table>
+
+<p><b>Part A: Physical build (rack)</b></p>
+<ol>
+<li>In the Physical tab, create a wiring closet named Branch Closet and add a network rack to it.</li>
+<li>Mount the devices in the rack in this order from the top: R1, SW1, SW2, SW3.</li>
+<li>Place all PCs and both servers outside the rack, on the office floor.</li>
+<li>Return to the Logical view and cable the network. Use the correct cable type for every link, and be ready to explain each choice.</li>
+</ol>
+
+<p><b>Part B: Addressing and interfaces</b></p>
+<ol>
+<li>Configure every address in the plan, including the switch management IPs and the switch default gateways.</li>
+<li>Give every used interface on R1 and on all three switches a description that names what it connects to.</li>
+<li>Bring up only the interfaces you need. Every unused switch port must be administratively down, and you must configure them using the range method, not one port at a time.</li>
+</ol>
+
+<p><b>Part C: Device security and SSH (R1, SW1, SW2, SW3)</b></p>
+<ol>
+<li>Hostnames must be R1, SW1, SW2 and SW3.</li>
+<li>Enable secret: Cisco123! (it must be stored as a hash).</li>
+<li>Console line must require the password Console@99.</li>
+<li>Login banner: *** Authorised Access Only ***</li>
+<li>Remote access must be SSH version 2 only, with Telnet refused. Domain name lab.local, RSA key size 1024, local user admin with password Admin@2027, on VTY lines 0 to 4.</li>
+<li>Passwords in the running config must not be readable as plain text.</li>
+<li>Stop the CLI from trying to resolve mistyped commands as hostnames.</li>
+<li>Save every configuration.</li>
+</ol>
+
+<p><b>Part D: Interface tuning (new)</b></p>
+<ol>
+<li>On SW3, hard-code the port that connects to Server1 to 100 Mbps and full duplex.</li>
+<li>Set Server1's network card to match, and record how you did it.</li>
+<li>Use a status command that shows speed, duplex and state for all ports on one screen, and record the output for SW3.</li>
+</ol>
+
+<p><b>Part E: Proof (save every output in a notes file)</b></p>
+<ol>
+<li>R1: all three interfaces up/up with the correct addresses.</li>
+<li>Pings: every PC and server to every other PC and server, and PC-S1 to all three switch management IPs.</li>
+<li>From PC-S1, SSH into R1, SW2 and SW3. Show that you land in User EXEC mode, then elevate.</li>
+<li>Show that Telnet to R1 is refused.</li>
+<li>On SW1, display the MAC address table after traffic to the other two networks.</li>
+<li>In Simulation mode, capture a ping from PC-S1 to Server2. For each hop, record the source and destination MAC and IP. Show which of them changed and which did not.</li>
+</ol>
+
+<p><b>Questions (answer in writing)</b></p>
+<ol>
+<li>In SW1's MAC table, which MAC address appears for traffic from PC-S1 to Server1, and why is Server1's own MAC address not in that table?</li>
+<li>Why does each switch need a default gateway, when its ports and its VLAN 1 interface already work?</li>
+<li>You set transport input ssh but forget login local on the VTY lines. What happens when you try to SSH in, and why?</li>
+<li>If one side of a link is hard-coded to 100 Mbps full duplex and the other side is on auto, what duplex does the auto side usually end up with, and why is that a problem?</li>
+<li>SSH works from PC-S1 to R1 but not to SW2. List three things you would check, in order.</li>
+</ol>
